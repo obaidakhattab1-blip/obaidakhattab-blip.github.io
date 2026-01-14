@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Mijn Portfolio</title>
+<style>
+body {
+  background: url('https://png.pngtree.com/background/20250105/original/pngtree-a-stunning-and-modern-4k-high-definition-wallpaper-featuring-intricate-geometric-picture-image_15588688.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+ul { list-style:none; margin:0 auto; padding:0; max-width:900px; overflow:hidden; background:#333; border-radius:10px; }
+ul li { float:left; }
+ul li a { display:block; color:white; text-align:center; padding:14px 18px; text-decoration:none; font-weight:500; }
+ul li a:hover, .active { background:#111; }
+header { margin-top:10px; }
+
+section { max-width:900px; margin:60px auto; padding:20px; text-align:center; }
+h1 { font-size:2rem; margin-bottom:20px; }
+
+.portfolio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:30px; }
+.portfolio-item { background: rgba(0,0,0,0.55); padding:15px; border-radius:12px; transition:0.3s; }
+.portfolio-item img { width:100%; border-radius:10px; }
+.portfolio-item:hover { background: rgba(0,0,0,0.7); transform: scale(1.05); }
+
+.circle { position:absolute; width:50px; height:50px; border-radius:50%; background: rgba(255,255,255,0.3); transform:translate(-50%,-50%); animation: pop 0.6s ease-out forwards; pointer-events:none; z-index:9999; }
+@keyframes pop { 0%{transform:translate(-50%,-50%) scale(0.2);opacity:1} 100%{transform:translate(-50%,-50%) scale(1.5);opacity:0} }
+</style>
+</head>
+<body>
+
+<header>
+<ul>
+<li><a href="profiel.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzoNv7KbZmHFZOloQITsIiSum9ykGRBBv9JA&s" width="23"></a></li>
+<li><a href="index.html">Home</a></li>
+<li><a href="diensten.html">Diensten</a></li>
+<li><a href="portfolio.html" class="active">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="game.html">Project/Game</a></li>
+<li><a href="ideeen.html" class="active">Community</a></li>
+</ul>
+</header>
+
+<section>
+<h1 style="color:DodgerBlue;">Portfolio</h1>
+<div class="portfolio-grid">
+  <div class="portfolio-item">
+    <img src="https://cdn.dribbble.com/userupload/23983080/file/original-20df76df15d50463c24c6cffa5844693.jpg" alt="Werk 1">
+    <h3>Werk 1</h3>
+    <p>Korte beschrijving van project 1</p>
+  </div>
+  <div class="portfolio-item">
+    <img src="https://cdn.dribbble.com/userupload/37226177/file/original-337446311596df9f55af65f1f9d2d307.png" alt="Werk 2">
+    <h3>Werk 2</h3>
+    <p>Korte beschrijving van project 2</p>
+  </div>
+  <div class="portfolio-item">
+    <img src="https://cdn.dribbble.com/userupload/43391632/file/original-d603ba49231e1fec0f4f05712ce83706.jpg" alt="Werk 3">
+    <h3>Werk 3</h3>
+    <p>Korte beschrijving van project 3</p>
+  </div>
+</div>
+</section>
+
+<script>
+document.addEventListener('click', function(e){
+  const circle = document.createElement('div');
+  circle.classList.add('circle');
+  circle.style.left = `${e.clientX}px`;
+  circle.style.top = `${e.clientY}px`;
+  document.body.appendChild(circle);
+  setTimeout(()=>circle.remove(),600);
+});
+</script>
+
+</body>
+</html>

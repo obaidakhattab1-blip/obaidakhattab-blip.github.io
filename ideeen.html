@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Ideas & Illustrations</title>
+<style>
+body {
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  margin-top: 10px;
+}
+
+ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 900px;
+  overflow: hidden;
+  background-color: #333;
+  border-radius: 10px;
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 18px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+ul li a:hover, .active {
+  background-color: #111;
+}
+
+section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+iframe {
+  width: 100%;
+  max-width: 900px;
+  height: 900px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* Klik effect */
+.circle {
+  position:absolute;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background: rgba(255,255,255,0.3);
+  transform:translate(-50%,-50%);
+  animation: pop 0.6s ease-out forwards;
+  pointer-events:none;
+  z-index:9999;
+}
+
+@keyframes pop {
+  0% { transform:translate(-50%,-50%) scale(0.2); opacity:1; }
+  100% { transform:translate(-50%,-50%) scale(1.5); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <ul>
+    <li><a href="profiel.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzoNv7KbZmHFZOloQITsIiSum9ykGRBBv9JA&s" alt="Profiel" width="23"></a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diensten.html">Diensten</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="game.html">Project/Game</a></li>
+    <li><a href="ideeen.html" class="active">Community</a></li>
+  </ul>
+</header>
+
+<section>
+  <h1>Share Your Ideas & Illustrations</h1>
+  <p>This is a space for the community to share creative ideas and drawings. All submissions are reviewed before being published.</p>
+
+  <!-- EMBED GOOGLE FORM -->
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfe6xp6bAbmb8hwRUVxGPTc8mnL9_rrvHMZ3oDgSI5DhjQ5ZA/viewform?embedded=true"></iframe>
+</section>
+
+<script>
+document.addEventListener('click', function(e) {
+  const circle = document.createElement('div');
+  circle.classList.add('circle');
+  circle.style.left = `${e.clientX}px`;
+  circle.style.top = `${e.clientY}px`;
+  document.body.appendChild(circle);
+  setTimeout(() => { circle.remove(); }, 600);
+});
+</script>
+
+</body>
+</html>

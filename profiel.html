@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Mijn Portfolio</title>
+  <style>
+    body {
+      background: url('https://w0.peakpx.com/wallpaper/215/854/HD-wallpaper-blue-sharp-lines-abstract.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* NAVBAR */
+    ul {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      max-width: 900px;
+      overflow: hidden;
+      background-color: #333;
+      border-radius: 10px;
+    }
+
+    ul li {
+      float: left;
+    }
+
+    ul li a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 18px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    ul li a:hover, .active {
+      background-color: #111;
+    }
+
+    header {
+      margin-top: 10px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    address {
+      font-style: normal;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* KLIK EFFECT */
+    .circle {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: pop 0.6s ease-out forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    img.profile {
+      display: block;
+      margin: 20px auto;
+      border-radius: 50%;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <ul>
+      <li>
+        <a href="profiel.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzoNv7KbZmHFZOloQITsIiSum9ykGRBBv9JA&s" alt="Profiel" width="23"></a>
+      </li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="diensten.html">Diensten</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+<li><a href="game.html">Project/Game</a></li>
+<li><a href="ideeen.html" class="active">Community</a></li>
+    </ul>
+  </header>
+
+  <!-- PROFIEL AFBEELDING -->
+  <img class="profile" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgCB2GE3qkO9KCmb3j6TtsL5V3NccQEpHdLw&s" alt="Profile Picture" height="225" width="225">
+
+  <!-- CONTACT INFORMATIE -->
+  <section>
+    <h1>Contact</h1>
+    <address>
+      Jouw Naam<br>
+      jouw.email@email.com<br>
+      NL
+    </address>
+  </section>
+
+  <!-- KLIK EFFECT SCRIPT -->
+  <script>
+    document.addEventListener('click', function(e) {
+      const circle = document.createElement('div');
+      circle.classList.add('circle');
+      circle.style.left = `${e.clientX}px`;
+      circle.style.top = `${e.clientY}px`;
+      document.body.appendChild(circle);
+
+      setTimeout(() => {
+        circle.remove();
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
